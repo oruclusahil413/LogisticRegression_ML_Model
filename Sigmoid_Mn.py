@@ -24,4 +24,3 @@ def cost_function(x_train,y_train,w,b):
     cost = cost / m
     return cost
 
-print(cost_function(x_train,y_train,0.5,1))
