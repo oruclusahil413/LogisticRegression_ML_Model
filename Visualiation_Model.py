@@ -5,7 +5,7 @@ import pandas as pd
 
 
 def DivideData(name):
-    DataFrame=pd.read_csv(f"{name}.csv")
+    DataFrame=pd.read_csv(f"Data/{name}.csv")
     DataFrame = DataFrame.sample(frac=1, random_state=42).reset_index(drop=True)
 
     cnt = len(DataFrame)
@@ -32,3 +32,5 @@ def VisualiseData(train_df, cv_df, test_df):
 
     sns.scatterplot(data=plot_df, x="X", y="Y", hue="Split", palette="muted")
     plt.show()
+
+def VisualiseCostFunction():

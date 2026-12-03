@@ -26,8 +26,11 @@ def SaveCsv(name,Train_Data,FolderName="Data"):
         folder = os.path.join(FolderName)
         os.makedirs(folder, exist_ok=True)
 
-        now = datetime.now().strftime(name)
-        file_path = os.path.join(folder, f"{now}.csv")
+        file_path = os.path.join(folder, f"{name}.csv")
+
+        if os.path.exists(file_path):
+            print(f"'{name}.csv' artıq mövcuddur, yenisi yaradılmadı.")
+            return False
 
         np.savetxt(
             file_path,
