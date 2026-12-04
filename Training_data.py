@@ -3,18 +3,16 @@ import random
 import os
 from datetime import datetime
 
-
 def CreateData():
-    m=50
-
+    m=200
+    MAX_SERHED = 100
     x_train = np.zeros((m, 1), dtype=int)
     y_train = np.zeros((m, 1), dtype=int)
 
-
     for j in range(m):
-        x = random.randint(1,1000)
+        x = random.randint(1,MAX_SERHED)
         x_train[j] = x
-        y_train[j] = x + random.gauss(0,15) > 50
+        y_train[j] = x + random.gauss(0,15) > MAX_SERHED/2
 
     Train_Data = np.hstack((x_train, y_train))
 

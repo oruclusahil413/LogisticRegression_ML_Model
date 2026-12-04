@@ -13,7 +13,6 @@ name=input("Enter the name of the file:")
 SaveCsv(name,Data)
 
 
-
 # PANDAS MATPLOTLIB SEABORN FILE
 train,cv,test=DivideData(name)
 
@@ -25,7 +24,6 @@ x_test = test["X"].values
 y_test = test["Y"].values
 
 x_train,x_cv,x_test,mean,std=normalize_data(x_train,x_cv,x_test)
-
 
 
 VisualiseData(train,cv,test)
