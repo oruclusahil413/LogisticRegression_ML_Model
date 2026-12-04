@@ -12,11 +12,9 @@ def CreateData():
 
 
     for j in range(m):
-        x_train[j] = random.randint(1,100)
-        y_train[j] = random.randint(0,1)
-
-    x_train = np.sort(x_train,axis=0)
-    y_train = np.sort(y_train,axis=0)
+        x = random.randint(1,1000)
+        x_train[j] = x
+        y_train[j] = x + random.gauss(0,15) > 50
 
     Train_Data = np.hstack((x_train, y_train))
 
@@ -41,6 +39,3 @@ def SaveCsv(name,Train_Data,FolderName="Data"):
             comments=""
         )
         print("Yadda saxlanıldı:", os.path.abspath(file_path))
-
-
-

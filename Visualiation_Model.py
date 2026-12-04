@@ -42,7 +42,7 @@ def VisualiseData(train_df, cv_df, test_df):
     plt.show()
 
 def VisualiseCostFunction2d(x_train, y_train,b=1,num_of_iter=200):
-    array=np.linspace(-2,2,num_of_iter)
+    array=np.linspace(-5,10,num_of_iter)
     cost=np.zeros(len(array))
     for index,i in enumerate(array):
         cost[index]=cost_function(x_train,y_train,i,b)
@@ -50,8 +50,8 @@ def VisualiseCostFunction2d(x_train, y_train,b=1,num_of_iter=200):
     plt.show()
 
 def VisualiseCostFunction3d(x_train, y_train, num_of_iter=60):
-    array_w = np.linspace(-0.5, 0.5, num_of_iter)
-    array_b = np.linspace(-20, 5, num_of_iter)
+    array_w = np.linspace(-5, 10, num_of_iter)
+    array_b = np.linspace(-5, 5, num_of_iter)
     W, B = np.meshgrid(array_w, array_b)
     cost = np.zeros_like(W)
     for i in range(num_of_iter):
