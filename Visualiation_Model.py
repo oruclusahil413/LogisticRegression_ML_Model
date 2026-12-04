@@ -23,6 +23,14 @@ def DivideData(name):
 
     return train_df, cv_df, test_df
 
+def normalize_data(x_train, x_cv, x_test):
+    x_mean = np.mean(x_train)
+    x_std = np.std(x_train)
+    x_train_norm = (x_train - x_mean) / x_std
+    x_cv_norm = (x_cv - x_mean) / x_std
+    x_test_norm = (x_test - x_mean) / x_std
+    return x_train_norm, x_cv_norm, x_test_norm, x_mean, x_std
+
 def VisualiseData(train_df, cv_df, test_df):
     train_df["Split"] = "Train"
     cv_df["Split"] = "CV"
